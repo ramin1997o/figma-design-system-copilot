@@ -189,6 +189,7 @@ Starter allows only **one mode per collection** (`addMode` throws "Limited to 1 
 3. Tell the user that real Light/Dark switching needs a paid plan (multiple modes); the fallback produces a static dark copy of the frame.
 Brand/accent **fills** must keep their lightness in dark (white `on-brand` text dropped to 3.1:1 when fills were lightened); only brand text/icons/borders get lighter steps.
 Dark-by-nature surfaces (footer, inverse) stay unchanged; so do near-white text tokens (L>0.88) that sit on them.
+- Saturated or mid-tone **fills whose names contain `surface`/`bg`** (e.g. `surface/action/primary`, `sale/bg`) are buttons/badges, not tinted backgrounds: keep their lightness. Only light tints (L > 0.75) become dark surfaces. Treating them as tints turned a `#0065fc` button into `#00266e`.
 
 # REFERENCE: references/responsive.md
 
@@ -514,7 +515,7 @@ function darkValue(name, c) {
     else if (isBorder) L = 0.27 + 0.35 * (1 - k.L);                           // subtle borders just above surfaces
     else L = Math.min(0.34, 0.18 + 1.5 * (1 - k.L));                          // surfaces: page ~0.18, raised ~0.22+ (lighter than page)
     C = Math.min(C, 0.02);
-  } else if (isSurface) { L = 0.22 + 0.18 * (1 - k.L); C *= 0.55; }          // tinted surfaces (info/success/warn bg)
+  } else if (isSurface && k.L > 0.75) { L = 0.22 + 0.18 * (1 - k.L); C *= 0.55; } // light TINTED surfaces only; saturated/mid-tone 'surface/action/primary' fills fall through to the fill rule below          // tinted surfaces (info/success/warn bg)
   else if (isText) { L = Math.min(0.9, 1.05 - k.L * 0.55); C *= 0.8; }           // colored text must brighten
   else if (isBorder) { L = k.L < 0.55 ? Math.min(0.78, k.L + 0.12) : k.L; C *= 0.9; }
   else { C *= 0.9; } // brand/accent FILLS keep their lightness so white on-brand text stays readable (lightening them gave 3.1:1)
