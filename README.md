@@ -27,7 +27,7 @@ Download [`claude-skill.zip`](claude-skill.zip), unzip it, and copy the `figma-d
 
 ## Known limits
 
-- **Starter plan**: only one variable mode per collection, so a real Light/Dark switch is impossible. The skill falls back to a separate "<name> Dark" collection and a rebound copy of the frame.
+- **Starter plan**: only one variable mode per collection, so a real Light/Dark switch is impossible. The skill falls back to a separate "Color Dark" (named after your collection) collection and a rebound copy of the frame.
 - Variables from a published library cannot get a new mode in the consuming file; apply Dark mode in the library file.
 - Responsive output is heuristic: complex dashboards, charts and illustrations need review. Navigation is hidden on small screens; the hamburger menu is not generated.
 - Binding covers colors, spacing and radius. Stroke width and typography are only audited.
